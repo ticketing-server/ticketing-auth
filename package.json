@@ -21,10 +21,13 @@
     "url": "https://github.com/ticketing-server/ticketing-auth/issues"
   },
   "homepage": "https://github.com/ticketing-server/ticketing-auth#readme",
+  "engines": {
+    "node": ">=24.21.0 <25"
+  },
   "devDependencies": {
     "@types/cookie-session": "^2.0.49",
     "@types/express": "^5.0.6",
-    "@types/node": "^26.6.11",
+    "@types/node": "^24.19.4",
     "mongodb-memory-server": "^11.4.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
