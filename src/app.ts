@@ -6,6 +6,7 @@ import { errorHandler, NotFoundError, BadRequestError } from '@ticketing-server/
 import type { ErrorRequestHandler } from 'express'
 import type { Env } from './config/env.js'
 import type { Container } from './container.js'
+import { GENERAL_ROUTES_PATH } from './constants/general-routes-path.const.js'
 import { createAuthRouter } from './routes/auth.route.js'
 import { createHealthRouter } from './routes/health.route.js'
 import { currentUser } from './middlewares/current-user.middleware.js'
@@ -63,10 +64,10 @@ export const createApp = (env: Env, container: Container) => {
     },
   })
 
-  app.use('/health', createHealthRouter())
+  app.use(GENERAL_ROUTES_PATH.HEALTH, createHealthRouter())
 
   app.use(
-    '/api/users',
+    GENERAL_ROUTES_PATH.AUTH,
     createAuthRouter(container.authController, currentUser(container.jwtService), authRateLimiter),
   )
 

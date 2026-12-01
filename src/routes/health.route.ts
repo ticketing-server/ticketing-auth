@@ -1,4 +1,5 @@
 import { Router } from 'express'
+import { HEALTH_ROUTES_PATH } from '../constants/health-routes-path.const.js'
 import { isDatabaseConnected } from '../database/connection.js'
 
 /**
@@ -20,7 +21,7 @@ export const createHealthRouter = (): Router => {
    * @param res - Respuesta HTTP que se devuelve al cliente.
    * @returns Una respuesta JSON con el estado `ok` y el código HTTP 200.
    */
-  router.get('/live', (_req, res) => {
+  router.get(HEALTH_ROUTES_PATH.LIVE, (_req, res) => {
     res.status(200).json({
       status: 'ok',
     })
@@ -37,7 +38,7 @@ export const createHealthRouter = (): Router => {
    * @param res - Respuesta HTTP que se devuelve al cliente.
    * @returns Una respuesta JSON con el estado de preparación del servicio.
    */
-  router.get('/ready', (_req, res) => {
+  router.get(HEALTH_ROUTES_PATH.READY, (_req, res) => {
     const ready = isDatabaseConnected()
 
     res.status(ready ? 200 : 503).json({

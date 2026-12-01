@@ -2,6 +2,7 @@ import { Router } from 'express'
 import type { RequestHandler } from 'express'
 import { validateRequest } from '@ticketing-server/common'
 import type { AuthController } from '../controllers/auth.controller.js'
+import { AUTH_ROUTES_PATH } from '../constants/auth-routes-path.const.js'
 import { signupSchema, signinSchema } from '../schemas/auth.schema.js'
 
 /**
@@ -19,10 +20,20 @@ export const createAuthRouter = (
 ): Router => {
   const router = Router()
 
-  router.post('/signup', authRateLimiter, validateRequest(signupSchema), controller.signup)
-  router.post('/signin', authRateLimiter, validateRequest(signinSchema), controller.signin)
-  router.post('/signout', controller.signout)
-  router.get('/currentuser', currentUser, controller.currentUser)
+  router.post(
+    AUTH_ROUTES_PATH.SIGNUP,
+    authRateLimiter,
+    validateRequest(signupSchema),
+    controller.signup,
+  )
+  router.post(
+    AUTH_ROUTES_PATH.SIGNIN,
+    authRateLimiter,
+    validateRequest(signinSchema),
+    controller.signin,
+  )
+  router.post(AUTH_ROUTES_PATH.SIGNOUT, controller.signout)
+  router.get(AUTH_ROUTES_PATH.CURRENT_USER, currentUser, controller.currentUser)
 
   return router
 }
