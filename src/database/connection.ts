@@ -1,4 +1,4 @@
-import mongoose from 'mongoose'
+import mongoose from 'mongoose';
 
 /**
  * Establece la conexión con la base de datos de MongoDB.
@@ -15,10 +15,10 @@ export const connectDatabase = async (uri: string): Promise<void> => {
     connectTimeoutMS: 10_000,
     maxPoolSize: 10,
     minPoolSize: 0,
-  })
+  });
 
-  console.info(`Base de datos conectada: ${mongoose.connection.name}`)
-}
+  console.info(`Base de datos conectada: ${mongoose.connection.name}`);
+};
 
 /**
  * Cierra la conexión activa con la base de datos de MongoDB.
@@ -27,10 +27,10 @@ export const connectDatabase = async (uri: string): Promise<void> => {
  * @throws Si ocurre un error al cerrar la conexión.
  */
 export const disconnectDatabase = async (): Promise<void> => {
-  await mongoose.disconnect()
+  await mongoose.disconnect();
 
-  console.info('Base de datos desconectada')
-}
+  console.info('Base de datos desconectada');
+};
 
 /**
  * Indica si existe una conexión activa con la base de datos.
@@ -38,5 +38,5 @@ export const disconnectDatabase = async (): Promise<void> => {
  * @returns `true` cuando la conexión está establecida; `false` en caso contrario.
  */
 export const isDatabaseConnected = (): boolean => {
-  return mongoose.connection.readyState === 1
-}
+  return mongoose.connection.readyState === mongoose.STATES.connected;
+};
