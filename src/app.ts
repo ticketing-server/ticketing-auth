@@ -72,6 +72,10 @@ export const createApp = (env: Env, container: Container) => {
     createAuthRouter(container.authController, currentUser(container.jwtService), authRateLimiter),
   );
 
+  if (process.env.NODE_ENV === 'development') {
+    configureSwagger(app);
+  }
+
   app.use(() => {
     throw new NotFoundError();
   });
@@ -88,10 +92,6 @@ export const createApp = (env: Env, container: Container) => {
   app.use(jsonErrorHandler);
 
   app.use(errorHandler);
-
-  if (process.env.NODE_ENV === 'development') {
-    configureSwagger(app);
-  }
 
   return app;
 };
