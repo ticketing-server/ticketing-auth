@@ -1,0 +1,21 @@
+extends:
+  - recommended
+
+apis:
+  auth@v1:
+    root: ./docs/openapi.json
+
+rules:
+  info-license: error
+  operation-operationId: error
+  operation-operationId-unique: error
+  operation-summary: error
+  operation-description: error
+  operation-2xx-response: error
+  operation-4xx-response: warn
+  no-unresolved-refs: error
+  no-unused-components: warn
+  security-defined: error
+
+  # Permite servidores locales durante el desarrollo.
+  no-server-example.com: off
